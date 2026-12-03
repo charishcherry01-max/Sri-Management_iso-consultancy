@@ -18,7 +18,8 @@ function RegisterContent() {
     company: '', 
     standard: [] as string[],
     serviceType: 'both',
-    message: '' 
+    message: '',
+    hp_website: '', // Invisible honeypot bot trap
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -78,6 +79,20 @@ function RegisterContent() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6 text-left">
+            {/* Invisible Honeypot Field (Bot Trap) */}
+            <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
+              <label htmlFor="reg_hp_website">Website</label>
+              <input
+                id="reg_hp_website"
+                type="text"
+                name="hp_website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.hp_website}
+                onChange={(e) => setFormData({ ...formData, hp_website: e.target.value })}
+              />
+            </div>
+
             {status === 'error' && (
               <div className="bg-destructive/10 border border-destructive/20 text-destructive p-4 rounded-lg flex items-center">
                 <AlertCircle className="w-5 h-5 mr-3 shrink-0" />

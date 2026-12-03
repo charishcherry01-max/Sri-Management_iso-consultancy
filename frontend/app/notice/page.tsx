@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -203,6 +204,15 @@ export default function NoticeAdminPage() {
           <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto">
             Update today's message, poster flyer, and call-to-action link. Changes will immediately appear in the website notice board.
           </p>
+          <div className="mt-4">
+            <Link
+              href="/admin/docs"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-primary transition-colors"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>Open Client Manuals &amp; SOPs Manager →</span>
+            </Link>
+          </div>
         </div>
 
         {/* PIN Verification Screen */}

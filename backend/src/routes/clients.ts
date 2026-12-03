@@ -20,8 +20,14 @@ router.get('/', async (req: Request, res: Response) => {
 // POST /api/clients - Register a new client and send notification email
 router.post('/', async (req: Request, res: Response) => {
   try {
-    const { userType, name, email, phone, company, standard, serviceType, message } = req.body;
+    const { userType, name, email, phone, company, standard, serviceType, message, hp_website } = req.body;
     
+    // Honeypot Bot Trap: silently ignore spam bots
+    if (hp_website && hp_website.trim().length > 0) {
+       res.status(201).json({ success: true, message: 'Client registered successfully.' });
+       return;
+    }
+
     if (!name || !email || !phone || !standard) {
        res.status(400).json({ success: false, message: 'Missing required fields.' });
        return;

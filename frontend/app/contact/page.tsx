@@ -12,6 +12,7 @@ export default function ContactPage() {
     email: "",
     phone: "",
     message: "",
+    hp_website: "", // Invisible honeypot field for bot spam trap
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -35,7 +36,7 @@ export default function ContactPage() {
 
       if (res.ok && data.success) {
         setSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", message: "" });
+        setFormData({ name: "", email: "", phone: "", message: "", hp_website: "" });
       } else {
         setErrorMessage(data.message || "Failed to send message. Please try again.");
       }
@@ -160,6 +161,20 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Invisible Honeypot Field (Bot Trap) */}
+                  <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
+                    <label htmlFor="hp_website">Website</label>
+                    <input
+                      id="hp_website"
+                      type="text"
+                      name="hp_website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.hp_website}
+                      onChange={(e) => setFormData({ ...formData, hp_website: e.target.value })}
+                    />
+                  </div>
+
                   {errorMessage && (
                     <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
                       {errorMessage}
