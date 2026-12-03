@@ -340,7 +340,7 @@ export default function ClientDocsPortalPage() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {["All", ...DOCUMENT_CATEGORIES].map((cat) => {
+                {Object.keys(categoryCounts).map((cat) => {
                   const count = categoryCounts[cat] || 0;
                   if (cat !== "All" && count === 0) return null;
                   const active = selectedCategory === cat;

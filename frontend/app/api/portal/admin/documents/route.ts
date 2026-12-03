@@ -86,7 +86,7 @@ export async function POST(request: Request) {
     const formData = await request.formData();
     const clientId = String(formData.get('clientId') || '').trim();
     const title = String(formData.get('title') || '').trim();
-    const category = String(formData.get('category') || 'SOPs').trim();
+    const category = String(formData.get('category') || 'Manuals').trim();
     const version = String(formData.get('version') || 'Rev 1.0').trim() || 'Rev 1.0';
     const file = formData.get('file');
 

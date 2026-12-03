@@ -1,8 +1,8 @@
 export const DOCUMENT_CATEGORIES = [
-  'Quality Manual',
-  'SOPs',
-  'Forms & Formats',
-  'Work Instructions',
+  'Manuals',
+  'Procedures',
+  "Work Instructions / SOP's",
+  'Forms and Formats',
   'Audit Reports',
   'Certificates',
   'Other',
